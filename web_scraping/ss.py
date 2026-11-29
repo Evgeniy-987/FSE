@@ -1,0 +1,39 @@
+import requests
+import json
+import time
+
+url = "https://catalog.onliner.by/sdapi/catalog.api/search/dram"
+all_products = []
+r = requests.get(url, params={"page": 1}, timeout=10)
+data = r.json()
+pages = data["page"]["last"]
+
+print(f'Pages:{pages}')
+
+for i in range(1, 50):
+    r = requests.get(url, params={"page": i}, timeout=10)
+    data = r.json()
+    all_products.extend(data["products"])
+    time.sleep(1)
+
+print(f'Len_all_products:{len(all_products)}')
+
+prices = {}
+urls = {}
+Gb = {}
+for item in all_products:
+    if item["prices"] is not None:
+        prices[item["full_name"]] = float(item["prices"]["price_min"]["amount"])
+    else:
+        continue
+    urls[item["full_name"]] = item["html_url"]
+    num_gb = item["description_list"][0]
+    num = num_gb.split()
+    num = int(num[0])
+    Gb[item["full_name"]] = num
+    
+
+min_price_name = min(prices, key = prices.get)
+
+print(f'Name:{min_price_name},  Price:{prices[min_price_name]},  URL:{urls[min_price_name]}')
+print(f'Price_per_gb:{prices[min_price_name] / Gb[min_price_name]}')

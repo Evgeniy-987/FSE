@@ -1,15 +1,22 @@
-import re
+def remove_brackets(text):
+    while "(" in text:
+        left = text.rfind("(")
+        right = text.find(")", left)
 
-text = input("Введите текст: ")
+        if right != -1:
+            part_to_remove = text[left : right + 1]
+            text = text.replace(part_to_remove, "")
+        else:
+            break
 
-sentences = re.split(r"(?<=[.!?])\s+", text.strip())
+    while "  " in text:
+        text = text.replace("  ", " ")
 
-print("\nВывод:")
-count = 0
-for sentence in sentences:
-    sentence = sentence.strip()
-    if sentence != "":
-        print(sentence)
-        count += 1
+    return text.strip()
 
-print(f"Предложений в тексте: {count}")
+
+source_text = "Падал (куда он там падал) прошлогодний (значит очень старый) снег (а почему не дождь) () (())."
+result = remove_brackets(source_text)
+
+print("Исходный текст:", source_text)
+print("Укороченный текст:", result)
