@@ -21,6 +21,7 @@ print(f'Len_all_products:{len(all_products)}')
 prices = {}
 urls = {}
 Gb = {}
+price_per_gb = {}
 for item in all_products:
     if item["prices"] is not None:
         prices[item["full_name"]] = float(item["prices"]["price_min"]["amount"])
@@ -31,9 +32,20 @@ for item in all_products:
     num = num_gb.split()
     num = int(num[0])
     Gb[item["full_name"]] = num
+    price_per_gb[item["full_name"]] = float(item["prices"]["price_min"]["amount"]) / num
     
 
 min_price_name = min(prices, key = prices.get)
+min_price_per_gb = min(price_per_gb, key = price_per_gb.get)
 
+print("The minimal price")
+print("="*100)
 print(f'Name:{min_price_name},  Price:{prices[min_price_name]},  URL:{urls[min_price_name]}')
 print(f'Price_per_gb:{prices[min_price_name] / Gb[min_price_name]}')
+print("_" * 100)
+
+print("The minimal price per Gb")
+print("="*100)
+print(f'Name:{min_price_per_gb},  Price:{prices[min_price_per_gb]},  URL:{urls[min_price_per_gb]}')
+print(f'Price_per_gb:{price_per_gb[min_price_per_gb]}')
+print("_" * 100)
